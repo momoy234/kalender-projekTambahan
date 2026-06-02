@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Calendar</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body{
+    background: linear-gradient(
+        135deg,
+        #3b82f6,
+        #8b5cf6,
+        #ec4899
+    );
+    background-size: 300% 300%;
+    animation: gradientMove 10s ease infinite;
+}
+
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+</style>
+
+</head>
+<body class="flex items-center justify-center min-h-screen px-4">
+
+<div class="w-full max-w-md">
+
+```
+<div class="backdrop-blur-xl bg-white/20 border border-white/30 shadow-2xl rounded-3xl p-8">
+
+    <div class="text-center mb-8">
+
+        <div class="text-6xl mb-3">
+            📅
+        </div>
+
+        <h1 class="text-4xl font-bold text-white">
+            Calendar App
+        </h1>
+
+        <p class="text-white/80 mt-2">
+            Login untuk mengelola agenda harian
+        </p>
+
+    </div>
+
+    <div class="space-y-4">
+
+        <input
+            id="username"
+            type="text"
+            placeholder="Username"
+            class="w-full p-4 rounded-xl bg-white/80 outline-none focus:ring-4 focus:ring-blue-300"
+        >
+
+        <input
+            id="password"
+            type="password"
+            placeholder="Password"
+            class="w-full p-4 rounded-xl bg-white/80 outline-none focus:ring-4 focus:ring-blue-300"
+        >
+
+        <button
+            onclick="login()"
+            class="w-full bg-white text-blue-600 font-bold p-4 rounded-xl hover:scale-105 transition duration-300 shadow-lg"
+        >
+            Login
+        </button>
+
+    </div>
+
+    <div class="mt-6 text-center text-white/80 text-sm">
+        Demo Account<br>
+        Username: <b>admin</b> |
+        Password: <b>12345</b>
+    </div>
+
+</div>
+```
+
+</div>
+
+<script>
+
+document.addEventListener("keypress", function(e){
+    if(e.key === "Enter"){
+        login();
+    }
+});
+
+function login(){
+
+    const username =
+        document.getElementById("username").value;
+
+    const password =
+        document.getElementById("password").value;
+
+    if(username === "admin" && password === "12345"){
+
+        localStorage.setItem(
+            "login",
+            "true"
+        );
+
+        window.location.href =
+            "calendar.html";
+
+    }else{
+
+        alert(
+            "Username atau Password salah!"
+        );
+
+    }
+}
+
+</script>
+
+</body>
+</html>
